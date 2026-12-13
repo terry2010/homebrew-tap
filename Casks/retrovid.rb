@@ -15,7 +15,7 @@ cask "retrovid" do
   # quarantine 针对的是"浏览器下载不知情执行"场景，与包管理器安装无关。
   # 官方 cask 仓库政策不允许此操作，自建 tap 的意义即在于此：
   # 安装完双击即开，用户不需要知道 xattr 是什么
-  postflight do
+  postflight_steps do
     system_command "/usr/bin/xattr",
                    args: ["-dr", "com.apple.quarantine", "#{appdir}/RetroVid.app"],
                    must_succeed: false
