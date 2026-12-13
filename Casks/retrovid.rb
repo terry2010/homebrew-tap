@@ -11,11 +11,15 @@ cask "retrovid" do
 
   app "RetroVid.app"
 
-  caveats <<~EOS
-    RetroVid is ad-hoc signed. On first launch: right-click the app → Open,
-    or remove the quarantine flag:
-      xattr -dr com.apple.quarantine /Applications/RetroVid.app
-  EOS
+  # ad-hoc 签名应用的 quarantine 根治——brew 主动安装即是明确授权，
+  # quarantine 针对的是"浏览器下载不知情执行"场景，与包管理器安装无关。
+  # 官方 cask 仓库政策不允许此操作，自建 tap 的意义即在于此：
+  # 安装完双击即开，用户不需要知道 xattr 是什么
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/RetroVid.app"],
+                   must_succeed: false
+  end
 
   zap trash: [
     "~/Library/Application Support/retrovid",
