@@ -16,9 +16,11 @@ cask "retrovid" do
   # 官方 cask 仓库政策不允许此操作，自建 tap 的意义即在于此：
   # 安装完双击即开，用户不需要知道 xattr 是什么
   postflight_steps do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/RetroVid.app"],
-                   must_succeed: false
+    # 声明式 DSL（brew 7.x 新体系）：{{appdir}} 是模板 token 而非 ruby 变量——
+    # 旧 system_command 写法在新 DSL 上下文里不存在（v0.9.19 实证报错）
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/RetroVid.app"],
+        must_succeed: false
   end
 
   zap trash: [
