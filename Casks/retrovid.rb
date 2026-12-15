@@ -1,6 +1,6 @@
 cask "retrovid" do
-  version "1.0.6"
-  sha256 "fd5a8b103ed0cb08be67c20a5bda7c6e23dcd4fb27ef20aa82df25506a19183a"
+  version "1.0.7"
+  sha256 "dfad98d3d477ce8653f9d7fd1523dcf94787fa7765c54af54921393495daf6e3"
 
   url "https://github.com/terry2010/retrovid/releases/download/v#{version}/RetroVid-#{version}-macos.dmg"
   name "RetroVid"
